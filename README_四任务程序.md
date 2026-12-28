@@ -9,6 +9,14 @@
 
 本说明对应含四种任务选择的模型，与仅逐点Fi手动滑条联动版分开保存。四任务版保留原任务入口及计算行为；本次加入中英文界面与说明，不增加手动滑条或自动重拟合功能。页面顶部“语言 / Language”可选择中文或English，说明、表格、图和提示随之切换；不重算或重置任务、输入和结果，导出字段及数值保持原格式。
 
+### 模型说明：从实际多层器件到等效三层结构
+
+- 本程序的四个任务均采用等效空穴传输层（HTL）／发光层（EML）／等效电子传输层（ETL）的三层结构描述，不要求实际器件只有三个物理层。
+- 对于含多个空穴传输层或电子传输层的实际器件，将空穴侧的多个输运层归并为一个等效空穴传输层，将电子侧的多个输运层归并为一个等效电子传输层。模型中的参数描述相应多层堆叠的整体有效行为，不必等同于某一单独材料层的参数。
+- 参数设置与优化：各等效输运层的材料参数先取所包含各层相应参数的平均值，作为计算初值，再结合实测J–V数据，在设定范围和模型约束下优化。平均值仅用于初始化，不要求优化后的等效参数仍等于该平均值。
+- 厚度设置：等效空穴传输层和等效电子传输层的厚度，分别取其所包含各物理层厚度之和，而不是厚度平均值。
+- 操作提示：请先自行估算并输入上述平均初值及总厚度；本次说明不增加自动多层平均功能。任务1仍保持输入不变；任务2/3/4仍遵循先拟合F、仅失败后按已启用开关优化允许参数的规则，不自动开放全部参数。
+
 ### 1. 参数与输入
 
 - 先选择非染料掺杂或染料掺杂（一个主体及1–3种客体），填写实际材料参数，或导入已有参数、完整会话、汇总及单编号结果JSON。演示参数和合成JV不是实测数据。
@@ -50,6 +58,14 @@
 ## English user guide
 
 This guide applies to the model with four task choices, saved separately from the pointwise-Fi manual-slider edition. This edition retains its original tasks and computation. The bilingual interface and guide do not introduce manual sliders or automatic refitting. Use ‘Language’ at the top to select Chinese or English for instructions, tables, plots and messages. Switching does not recalculate or reset tasks, inputs or results; export fields and numerical values retain their original format.
+
+### Model description: reducing a multilayer device to three effective layers
+
+- All four tasks use an effective hole-transport layer (HTL) / emissive layer (EML) / effective electron-transport layer (ETL). The physical device need not contain only three layers.
+- For a device with multiple hole- or electron-transport layers, combine the hole-side transport layers into one effective HTL and the electron-side transport layers into one effective ETL. Model parameters describe the overall effective behavior of each stack, rather than necessarily representing any single material layer.
+- Parameter initialization and optimization: start each effective transport-layer material parameter from the average of the corresponding constituent-layer values, then optimize against measured J–V data within the specified bounds and model constraints. These averages are initial estimates; optimized effective values need not remain equal to them.
+- Thickness: set each effective HTL or ETL thickness to the sum of its constituent physical-layer thicknesses, not their average.
+- Operation: estimate and enter the initial averages and total thicknesses yourself; this documentation update does not add automatic multilayer averaging. Task 1 still holds all inputs fixed. Tasks 2/3/4 still fit F first and optimize only permitted parameters after failure and with the relevant options enabled; not all parameters are automatically made adjustable.
 
 ### 1. Parameters and input
 
